@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MongoDB.Bson;
 using MongoDB.Driver;
+using System.Net.WebSockets;
+using System.Threading.Tasks;
 
 namespace WebApplication1.Controllers
 {
@@ -69,6 +71,40 @@ namespace WebApplication1.Controllers
             return Ok(user);
         }
 
+        [HttpPut("{id}")]
+        public async Task<IActionResult> putDetails(string id, [FromBody] UserDetails updatedFields)
+        {
+            var filter= Builders<UserDetails>.Filter.Eq(u=> u.id,  id);
+            var updatedef= Builders<UserDetails>.Update;
+            var updates = new List<UpdateDefinition<UserDetails>>();
+
+            if (updatedFields.username != null)
+                updates.Add(updatedef.Set(u => u.username, updatedFields.username));
+            if (updatedFields.petName != null)
+                updates.Add(updatedef.Set(u => u.petName, updatedFields.petName));
+            if (updatedFields.petNum != 0)
+                updates.Add(updatedef.Set(u => u.petNum, updatedFields.petNum));
+            if (updatedFields.tasks != null && updatedFields.tasks.Count != 0)
+                updates.Add(updatedef.Set(u => u.tasks, updatedFields.tasks));
+
+
+            var combineTasks = updatedef.Combine(updates);
+
+            var result= await _users.UpdateOneAsync(filter, combineTasks);
+
+            if (result.MatchedCount == 0)
+            {
+                return NotFound("User is not in the list");
+
+            }
+
+
+            var updatedUser = await _users.Find(filter).FirstOrDefaultAsync();
+            return Ok(updatedUser);
+
+
+
+        }
        
 
 

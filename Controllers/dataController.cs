@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MongoDB.Bson;
 using MongoDB.Driver;
 
 namespace WebApplication1.Controllers
@@ -40,38 +41,25 @@ namespace WebApplication1.Controllers
         }
 
         [HttpPatch("{id}")]
-        public ActionResult<UserDetails> UpdatePartial(string id, [FromBody] UserDetails updatedFields)
+        public async Task<IActionResult> PatchUser(string id, [FromBody] updatedTasks updatedFields)
         {
             var filter = Builders<UserDetails>.Filter.Eq(u => u.id, id);
             var updateDef = Builders<UserDetails>.Update;
             var updates = new List<UpdateDefinition<UserDetails>>();
 
-            if (updatedFields.username != null)
-                updates.Add(updateDef.Set(u => u.username, updatedFields.username)); 
-            
-            if (updatedFields.petName != null)
-                updates.Add(updateDef.Set(u => u.petName, updatedFields.petName));
+                // Convert value to BsonValue for MongoDB
+                updates.Add(updateDef.Set(u=> u.tasks, updatedFields.tasks));
 
-            if (updatedFields.task.Count != 0)
-                updates.Add(updateDef.Set(u => u.task, updatedFields.task)); 
-            
-            if (updatedFields.petNum != 0)
-                updates.Add(updateDef.Set(u => u.petNum, updatedFields.petNum));
-
-
-            if (updates.Count == 0)
-                return BadRequest("No fields to update.");
-
-            var update = updateDef.Combine(updates);
-
-            var result = _users.UpdateOne(filter, update);
+            var combinedUpdate = updateDef.Combine(updates);
+            var result = await _users.UpdateOneAsync(filter, combinedUpdate);
 
             if (result.MatchedCount == 0)
-                return NotFound();
+                return NotFound($"User with id {id} not found.");
 
-            var updatedUser = _users.Find(filter).FirstOrDefault();
+            var updatedUser = await _users.Find(filter).FirstOrDefaultAsync();
             return Ok(updatedUser);
         }
+
         [HttpGet("{id}")]
         public ActionResult<UserDetails> GetUser(string id)
         {
@@ -80,6 +68,8 @@ namespace WebApplication1.Controllers
                 return NotFound();
             return Ok(user);
         }
+
+       
 
 
     }

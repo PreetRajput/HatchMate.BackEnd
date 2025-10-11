@@ -3,28 +3,44 @@
   "WorkspaceRootPath": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\pc\\onedrive\\desktop\\asp\\webapplication1\\controllers\\datacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:controllers\\datacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\pc\\onedrive\\desktop\\asp\\webapplication1\\userdetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:userdetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\pc\\onedrive\\desktop\\asp\\webapplication1\\mongodbservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:mongodbservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\pc\\onedrive\\desktop\\asp\\webapplication1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\pc\\onedrive\\desktop\\asp\\webapplication1\\updatedtasks.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:updatedtasks.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\pc\\onedrive\\desktop\\asp\\webapplication1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\pc\\onedrive\\desktop\\asp\\webapplication1\\.gitignore.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:.gitignore.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\pc\\onedrive\\desktop\\asp\\webapplication1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\pc\\onedrive\\desktop\\asp\\webapplication1\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\pc\\onedrive\\desktop\\asp\\webapplication1\\webapplication1.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:webapplication1.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\pc\\onedrive\\desktop\\asp\\webapplication1\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\pc\\onedrive\\desktop\\asp\\webapplication1\\mongodbservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:mongodbservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\pc\\onedrive\\desktop\\asp\\webapplication1\\controllers\\datacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:controllers\\datacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,11 +50,63 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 6,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 5,
+              "Title": "README.md",
+              "DocumentMoniker": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\README.md",
+              "RelativeDocumentMoniker": "README.md",
+              "ToolTip": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\README.md",
+              "RelativeToolTip": "README.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-10-05T16:37:27.031Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "WebApplication1.http",
+              "DocumentMoniker": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\WebApplication1.http",
+              "RelativeDocumentMoniker": "WebApplication1.http",
+              "ToolTip": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\WebApplication1.http",
+              "RelativeToolTip": "WebApplication1.http",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
+              "WhenOpened": "2025-10-05T16:37:14.96Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "updatedTasks.cs",
+              "DocumentMoniker": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\updatedTasks.cs",
+              "RelativeDocumentMoniker": "updatedTasks.cs",
+              "ToolTip": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\updatedTasks.cs",
+              "RelativeToolTip": "updatedTasks.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-05T02:12:33.889Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": ".gitignore.txt",
+              "DocumentMoniker": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\.gitignore.txt",
+              "RelativeDocumentMoniker": ".gitignore.txt",
+              "ToolTip": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\.gitignore.txt",
+              "RelativeToolTip": ".gitignore.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-10-04T20:52:10.601Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "launchSettings.json",
               "DocumentMoniker": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\Properties\\launchSettings.json",
               "RelativeDocumentMoniker": "Properties\\launchSettings.json",
@@ -50,33 +118,32 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "UserDetails.cs",
               "DocumentMoniker": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\UserDetails.cs",
               "RelativeDocumentMoniker": "UserDetails.cs",
               "ToolTip": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\UserDetails.cs",
               "RelativeToolTip": "UserDetails.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAjAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-09-28T16:13:32.35Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 9,
               "Title": "dataController.cs",
               "DocumentMoniker": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\Controllers\\dataController.cs",
               "RelativeDocumentMoniker": "Controllers\\dataController.cs",
               "ToolTip": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\Controllers\\dataController.cs",
               "RelativeToolTip": "Controllers\\dataController.cs",
-              "ViewState": "AgIAAD0AAAAAAAAAAAAqwCIAAAAZAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-28T16:06:27.137Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-28T16:06:27.137Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 2,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\appsettings.json",
               "RelativeDocumentMoniker": "appsettings.json",
@@ -88,7 +155,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 8,
               "Title": "MongoDBService.cs",
               "DocumentMoniker": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\MongoDBService.cs",
               "RelativeDocumentMoniker": "MongoDBService.cs",
@@ -100,13 +167,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "C:\\Users\\pc\\OneDrive\\Desktop\\ASP\\WebApplication1\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAewBwAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAcwBwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-09-24T05:52:35.159Z"
             }

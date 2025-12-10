@@ -1,7 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MongoDB.Bson;
 using MongoDB.Driver;
 using System.Net.WebSockets;
+using System.Security.Claims;
 using System.Threading.Tasks;
 
 namespace WebApplication1.Controllers
@@ -18,7 +20,6 @@ namespace WebApplication1.Controllers
             {
                 _users = mongoService.GetCollection<UserDetails>("UserDetails");
                 Console.WriteLine("crazyyyyyyyy");
-                Console.WriteLine(_users);
 
             }
             catch (Exception ex)
@@ -26,7 +27,7 @@ namespace WebApplication1.Controllers
                 Console.WriteLine("Constructor failed: " + ex.Message);
             }
         }
-
+        [Authorize]
         [HttpGet]
         public ActionResult<List<UserDetails>> Get()
         {
@@ -34,14 +35,14 @@ namespace WebApplication1.Controllers
             Console.WriteLine($"Found {users.Count} users");
             return users;
         }
-
+        [Authorize]
         [HttpPost]
         public ActionResult<UserDetails> Create(UserDetails user)
         {
             _users.InsertOne(user);
             return CreatedAtAction(nameof(Get), new { id = user.id }, user);
         }
-
+        [Authorize]
         [HttpPatch("{id}")]
         public async Task<IActionResult> PatchUser(string id, [FromBody] updatedTasks updatedFields)
         {
@@ -61,16 +62,27 @@ namespace WebApplication1.Controllers
             var updatedUser = await _users.Find(filter).FirstOrDefaultAsync();
             return Ok(updatedUser);
         }
-
-        [HttpGet("{id}")]
-        public ActionResult<UserDetails> GetUser(string id)
+        [Authorize]
+        [HttpGet("me")] 
+        public ActionResult<UserDetails> GetCurrentUser() // Remove 'id' parameter
         {
-            var user = _users.Find(u => u.id == id).FirstOrDefault();
+            // 1. Get the authenticated user's unique ID from the token (the 'sub' or 'id' claim)
+            var userIdClaim = User.FindFirst(ClaimTypes.Email)?.Value;
+
+            // Check if the claim exists (should always exist if [Authorize] passed)
+            if (userIdClaim == null)
+                return Unauthorized("User identity claim missing.");
+
+            // 2. Query the database using the verified ID from the token
+            var filter = Builders<UserDetails>.Filter.Eq(u => u.id, userIdClaim);
+            var user = _users.Find(filter).FirstOrDefault();
+
             if (user == null)
                 return NotFound();
+
             return Ok(user);
         }
-
+        [Authorize]
         [HttpPut("{id}")]
         public async Task<IActionResult> putDetails(string id, [FromBody] UserDetails updatedFields)
         {
@@ -111,3 +123,4 @@ namespace WebApplication1.Controllers
     }
 
 }
+

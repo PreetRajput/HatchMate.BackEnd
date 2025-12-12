@@ -18,7 +18,7 @@ builder.Services.AddOpenApiDocument(config =>
 {
     config.Title = "My API";
     config.Version = "v1";
-    config.UseXmlDocumentation = true;  // Enable XML comments
+    // config.UseXmlDocumentation = true;  // Enable XML comments
 });
 builder.Services.AddAutoMapper(typeof(Program));
 // Validate JWT key length early so the runtime error becomes actionable.

@@ -1,5 +1,8 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using models.Dtos;
+using models.Entities;
 using MongoDB.Bson;
 using MongoDB.Driver;
 using System.Net.WebSockets;
@@ -12,38 +15,43 @@ namespace WebApplication1.Controllers
     [Route("api/[controller]")]
     public class UsersController : ControllerBase
     {
-        private readonly IMongoCollection<UserDetails> _users;
-
-        public UsersController(MongoDBService mongoService)
+        private readonly IMongoCollection<UserEntity> _users;
+        private readonly IMapper _mapper;
+        public UsersController(MongoDBService mongoService, IMapper mapper)
         {
             try
             {
-                _users = mongoService.GetCollection<UserDetails>("UserDetails");
+                _users = mongoService.GetCollection<UserEntity>("UserDetails");
                 Console.WriteLine("crazyyyyyyyy");
-
+                _mapper = mapper;
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Constructor failed: " + ex.Message);
             }
         }
+
         [Authorize]
         [HttpGet]
-        public ActionResult<List<UserDetails>> Get()
+        public ActionResult<List<UserEntity>> Get()
         {
             var users = _users.Find(u => true).ToList();
             Console.WriteLine($"Found {users.Count} users");
             return users;
         }
+
         [Authorize]
         [HttpPost]
-        public ActionResult<UserDetails> Create(UserDetails user)
+        public ActionResult<UserEmailDto> Create(UserEmailDto user)
         {
-            _users.InsertOne(user);
-            return CreatedAtAction(nameof(Get), new { id = user.id }, user);
+            var userDto = _mapper.Map<UserEntity>(source: user);
+            userDto.Id= Guid.NewGuid();
+            _users.InsertOne(userDto);
+            return CreatedAtAction(nameof(Get), new { Email = user.Email }, user);
         }
+
         [Authorize]
-        [HttpPatch("{id}")]
+        [HttpPatch]
         public async Task<IActionResult> PatchUser(string id, [FromBody] updatedTasks updatedFields)
         {
             var filter = Builders<UserDetails>.Filter.Eq(u => u.id, id);
@@ -62,14 +70,14 @@ namespace WebApplication1.Controllers
             var updatedUser = await _users.Find(filter).FirstOrDefaultAsync();
             return Ok(updatedUser);
         }
-        [Authorize]
-        [HttpGet("me")] 
-        public ActionResult<UserDetails> GetCurrentUser() // Remove 'id' parameter
-        {
-            // 1. Get the authenticated user's unique ID from the token (the 'sub' or 'id' claim)
-            var userIdClaim = User.FindFirst(ClaimTypes.Email)?.Value;
 
-            // Check if the claim exists (should always exist if [Authorize] passed)
+        [Authorize]
+        [HttpGet("{Id}")] 
+        public async Task<UserTasks> GetCurrentUserTasks() // Remove 'id' parameter
+        {
+            var filter = Builders<UserEntity>.Filter.Eq(u => u.Id, Id);
+            var updatedUser = await _users.Find(filter).FirstOrDefaultAsync();
+
             if (userIdClaim == null)
                 return Unauthorized("User identity claim missing.");
 
@@ -84,38 +92,35 @@ namespace WebApplication1.Controllers
         }
         [Authorize]
         [HttpPut("{id}")]
-        public async Task<IActionResult> putDetails(string id, [FromBody] UserDetails updatedFields)
+        public async Task<IActionResult> putDetails(Guid id, [FromBody] UserAppRelatedInfoDto updatedFields)
         {
-            var filter= Builders<UserDetails>.Filter.Eq(u=> u.id,  id);
-            var updatedef= Builders<UserDetails>.Update;
-            var updates = new List<UpdateDefinition<UserDetails>>();
+            // The Id property of UserEntity is of type Guid, so we need to parse the string id to Guid
+           
 
-            if (updatedFields.username != null)
-                updates.Add(updatedef.Set(u => u.username, updatedFields.username));
-            if (updatedFields.petName != null)
-                updates.Add(updatedef.Set(u => u.petName, updatedFields.petName));
-            if (updatedFields.petNum != 0)
-                updates.Add(updatedef.Set(u => u.petNum, updatedFields.petNum));
-            if (updatedFields.tasks != null && updatedFields.tasks.Count != 0)
-                updates.Add(updatedef.Set(u => u.tasks, updatedFields.tasks));
+            var filter = Builders<UserEntity>.Filter.Eq(u => u.Id, id);
+            var updatedef = Builders<UserEntity>.Update;
+            var updates = new List<UpdateDefinition<UserEntity>>();
 
+            if (updatedFields.Username != null)
+                updates.Add(updatedef.Set(u => u.Username, updatedFields.Username));
+            if (updatedFields.PetName != null)
+                updates.Add(updatedef.Set(u => u.PetName, updatedFields.PetName));
+            if (updatedFields.PetNum != 0)
+                updates.Add(updatedef.Set(u => u.PetNum, updatedFields.PetNum));
+            if (updatedFields.Tasks != null && updatedFields.Tasks.Count != 0)
+                updates.Add(updatedef.Set(u => u.Tasks, updatedFields.Tasks));
 
             var combineTasks = updatedef.Combine(updates);
 
-            var result= await _users.UpdateOneAsync(filter, combineTasks);
+            var result = await _users.UpdateOneAsync(filter, combineTasks);
 
             if (result.MatchedCount == 0)
             {
                 return NotFound("User is not in the list");
-
             }
-
 
             var updatedUser = await _users.Find(filter).FirstOrDefaultAsync();
             return Ok(updatedUser);
-
-
-
         }
        
 

@@ -109,3 +109,10 @@ C:\Users\rajpu\OneDrive\Desktop\UserManagementAPI\obj\Debug\net8.0\refint\WebApp
 C:\Users\rajpu\OneDrive\Desktop\UserManagementAPI\obj\Debug\net8.0\WebApplication1.pdb
 C:\Users\rajpu\OneDrive\Desktop\UserManagementAPI\obj\Debug\net8.0\WebApplication1.genruntimeconfig.cache
 C:\Users\rajpu\OneDrive\Desktop\UserManagementAPI\obj\Debug\net8.0\ref\WebApplication1.dll
+C:\Users\rajpu\OneDrive\Desktop\usermanagementapi\bin\Debug\net8.0\AutoMapper.dll
+C:\Users\rajpu\OneDrive\Desktop\usermanagementapi\bin\Debug\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
+C:\Users\rajpu\OneDrive\Desktop\usermanagementapi\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\rajpu\OneDrive\Desktop\usermanagementapi\bin\Debug\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\rajpu\OneDrive\Desktop\usermanagementapi\bin\Debug\net8.0\Microsoft.Extensions.Options.dll
+C:\Users\rajpu\OneDrive\Desktop\usermanagementapi\bin\Debug\net8.0\Microsoft.Extensions.Primitives.dll
+C:\Users\rajpu\OneDrive\Desktop\usermanagementapi\bin\Debug\net8.0\System.Diagnostics.DiagnosticSource.dll

@@ -1,4 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using models.Dtos;
+using models.Entities;
+using MongoDB.Driver;
+using System.Threading.Tasks;
 
 namespace WebApplication1.Controllers
 {
@@ -6,20 +11,27 @@ namespace WebApplication1.Controllers
     [Route("api/[controller]")]
     public class authController : ControllerBase
     {
-        private readonly JWTservice _jwt;
-
-        public authController(JWTservice jwt)
+        public readonly UserService _userService;
+        authController(UserService userService)
         {
-            _jwt = jwt;
+            _userService = userService;
         }
 
         [HttpPost("github-login")]
-        public IActionResult GitHubLogin([FromBody] string email)
+        public async Task<IActionResult> GitHubLogin([FromBody] UserEmailDto user)
         {
-            var token = _jwt.GenerateToken(email);
-            // put this where you can inspect the incoming Authorization header
-            return Ok(new { token });
+            UserAuthResponseDto response = await _userService.UpsertAndAuthenticate(user);
+            if (response!= null)
+            {
+                
+                 return Ok(response);
+            }
+            else
+            {
+                return Unauthorized();
+            }
         }
+
 
     }
 

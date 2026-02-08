@@ -1,9 +1,9 @@
 using System.Text;
-using WebApplication1;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using NSwag.AspNetCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.Extensions.DependencyInjection;
+using WebApplication1.services;
 
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
@@ -32,10 +32,8 @@ if (jwtKeyBytes.Length < 32)
 {
     throw new InvalidOperationException($"Configuration value 'Jwt:Key' must be at least 32 bytes (256 bits). Current length: {jwtKeyBytes.Length} bytes.");
 }
-builder.Services.AddAuthentication("Bearer")
-    .AddJwtBearer(options =>
-    {
-        options.TokenValidationParameters = new TokenValidationParameters
+builder.Services.AddAuthentication("Bearer").AddJwtBearer(options => {
+    options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
             ValidateAudience = true,
@@ -48,6 +46,7 @@ builder.Services.AddAuthentication("Bearer")
         };
     });
 builder.Services.AddSingleton<JWTservice>();
+builder.Services.AddSingleton<UserService>();
 builder.Services.AddAuthorization();
 
 

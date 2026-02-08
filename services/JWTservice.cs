@@ -3,7 +3,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
-namespace WebApplication1
+namespace WebApplication1.services
 {
     public class JWTservice
     {
@@ -14,12 +14,13 @@ namespace WebApplication1
             _config = config;
         }
 
-        public string GenerateToken(string email)
+        public string GenerateToken(Guid id, string email)
         {
             var claims = new[]
             {
-            new Claim(ClaimTypes.Email, email)
-        };
+                new Claim(JwtRegisteredClaimNames.Sub, id.ToString()),
+                new Claim(JwtRegisteredClaimNames.Email, email),
+            };  
 
             var keyString = _config["Jwt:Key"];
             Console.Write($"KEY: '{keyString}'");

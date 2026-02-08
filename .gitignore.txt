@@ -54,7 +54,7 @@ appsettings.Production.json
 *.db-shm
 *.db-wal
 
-# Database files
+#  files
 *.mdf
 *.ldf
 *.ndf

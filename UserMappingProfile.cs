@@ -7,7 +7,8 @@ public class UserMappingProfile : Profile
 {
     public UserMappingProfile()
     {
-        CreateMap<UserEmailDto, UserEntity>();
         CreateMap<UserAppRelatedInfoDto, UserEntity>();
+        CreateMap<UserEntity, UserTasks>();
+
     }
 }

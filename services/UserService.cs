@@ -33,8 +33,14 @@ namespace WebApplication1.services // Replace with your Service project namespac
                 userEntity = _mapper.Map<UserEntity>(source: userEmailDto);
 
                 userEntity.Id = Guid.NewGuid();
+                
+                var newtoken = _jwt.GenerateToken(userEntity.Id, userEntity.Email);
 
-                await _users.InsertOneAsync(userEntity);
+                return new UserAuthResponseDto
+                {
+                    Token = newtoken,
+                    IsNewUser = isNewUser,
+                };
             }
                 
             

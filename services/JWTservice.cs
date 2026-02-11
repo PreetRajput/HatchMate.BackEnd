@@ -1,4 +1,5 @@
 ﻿using Microsoft.IdentityModel.Tokens;
+using System.Diagnostics;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
@@ -18,9 +19,10 @@ namespace WebApplication1.services
         {
             var claims = new[]
             {
-                new Claim(JwtRegisteredClaimNames.Sub, id.ToString()),
-                new Claim(JwtRegisteredClaimNames.Email, email),
-            };  
+                new Claim(ClaimTypes.NameIdentifier, id.ToString()),
+                new Claim(ClaimTypes.Email, email),
+            };
+
 
             var keyString = _config["Jwt:Key"];
             Console.Write($"KEY: '{keyString}'");
@@ -39,6 +41,8 @@ namespace WebApplication1.services
                 expires: DateTime.UtcNow.AddDays(7),
                 signingCredentials: creds
             );
+            string abc = new JwtSecurityTokenHandler().WriteToken(token);
+            Debug.WriteLine(abc);
 
             return new JwtSecurityTokenHandler().WriteToken(token);
         }

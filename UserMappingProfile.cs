@@ -9,6 +9,7 @@ public class UserMappingProfile : Profile
     {
         CreateMap<UserAppRelatedInfoDto, UserEntity>();
         CreateMap<UserEntity, UserTasks>();
+        CreateMap<UserEmailDto, UserEntity>();
 
     }
 }

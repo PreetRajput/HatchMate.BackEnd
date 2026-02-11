@@ -1,15 +1,18 @@
-using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using NSwag.AspNetCore;
-using Microsoft.IdentityModel.Tokens;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
+using MongoDB.Bson;
+using MongoDB.Bson.Serialization;
+using MongoDB.Bson.Serialization.Serializers;
+using NSwag.AspNetCore;
+using System.Text;
 using WebApplication1.services;
 
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 Console.WriteLine("Starting application...");
-
+builder.WebHost.UseUrls("http://0.0.0.0:5000");
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -23,6 +26,7 @@ builder.Services.AddOpenApiDocument(config =>
 builder.Services.AddAutoMapper(typeof(Program));
 // Validate JWT key length early so the runtime error becomes actionable.
 var jwtKeyString = builder.Configuration["Jwt:Key"];
+// Add at the top of Program.cs, before builder.Services configuration
 if (string.IsNullOrEmpty(jwtKeyString))
 {
     throw new InvalidOperationException("Configuration value 'Jwt:Key' is missing. Add a secure key of at least 32 bytes (256 bits).");
@@ -49,13 +53,28 @@ builder.Services.AddSingleton<JWTservice>();
 builder.Services.AddSingleton<UserService>();
 builder.Services.AddAuthorization();
 
-
 var app = builder.Build();
 
 app.UseOpenApi();
-app.UseSwaggerUI();
-app.Urls.Add("http://0.0.0.0:5000"); // 0.0.0.0 = all interfaces
-app.UseHttpsRedirection();
+app.UseSwagger();
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
+});
+
+// Only enable HTTPS redirection when an HTTPS endpoint is actually configured.
+// This avoids the "Failed to determine the https port for redirect." warning during local HTTP-only runs.
+var hasHttps = app.Urls.Any(u => u.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+               || !string.IsNullOrEmpty(builder.Configuration["ASPNETCORE_HTTPS_PORT"]);
+
+if (hasHttps)
+{
+    app.UseHttpsRedirection();
+}
+else
+{
+    Console.WriteLine("Skipping HTTPS redirection because no HTTPS endpoint is configured.");
+}
 
 app.UseAuthentication();
 app.UseAuthorization();

@@ -3,8 +3,20 @@
   "WorkspaceRootPath": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\rajpu\\onedrive\\desktop\\usermanagementapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\rajpu\\onedrive\\desktop\\usermanagementapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\rajpu\\onedrive\\desktop\\usermanagementapi\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\rajpu\\onedrive\\desktop\\usermanagementapi\\webapplication1.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:webapplication1.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\rajpu\\onedrive\\desktop\\usermanagementapi\\services\\jwtservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -15,28 +27,12 @@
       "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\rajpu\\onedrive\\desktop\\usermanagementapi\\.gitignore.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:.gitignore.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\rajpu\\onedrive\\desktop\\usermanagementapi\\services\\mongodbservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:services\\mongodbservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\rajpu\\onedrive\\desktop\\usermanagementapi\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\rajpu\\onedrive\\desktop\\usermanagementapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\rajpu\\onedrive\\desktop\\usermanagementapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\rajpu\\onedrive\\desktop\\usermanagementapi\\webapplication1.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
-      "RelativeMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|solutionrelative:webapplication1.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{ED4341FB-C4F1-438F-8F55-00E41D5CFCE4}|WebApplication1.csproj|c:\\users\\rajpu\\onedrive\\desktop\\usermanagementapi\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
@@ -58,7 +54,7 @@
       "DocumentGroups": [
         {
           "DockedHeight": 253,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Bookmark",
@@ -66,59 +62,33 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\appsettings.json",
-              "RelativeDocumentMoniker": "appsettings.json",
-              "ToolTip": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\appsettings.json",
-              "RelativeToolTip": "appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAADAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-02-11T20:09:27.033Z",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-15T10:40:42.31Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "UserService.cs",
-              "DocumentMoniker": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\services\\UserService.cs",
-              "RelativeDocumentMoniker": "services\\UserService.cs",
-              "ToolTip": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\services\\UserService.cs",
-              "RelativeToolTip": "services\\UserService.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAAAD8AAAApAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-10T11:13:38.098Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "JWTservice.cs",
-              "DocumentMoniker": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\services\\JWTservice.cs",
-              "RelativeDocumentMoniker": "services\\JWTservice.cs",
-              "ToolTip": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\services\\JWTservice.cs",
-              "RelativeToolTip": "services\\JWTservice.cs",
-              "ViewState": "AgIAABkAAAAAAAAAAAAQwDQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-10T11:03:57.206Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
               "Title": "UsersController.cs",
               "DocumentMoniker": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\Controllers\\UsersController.cs",
               "RelativeDocumentMoniker": "Controllers\\UsersController.cs",
               "ToolTip": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\Controllers\\UsersController.cs",
               "RelativeToolTip": "Controllers\\UsersController.cs",
-              "ViewState": "AgIAAFkAAAAAAAAAAAAYwGkAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAwCIAAABBAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-10T11:02:35.932Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "MongoDBService.cs",
               "DocumentMoniker": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\services\\MongoDBService.cs",
               "RelativeDocumentMoniker": "services\\MongoDBService.cs",
@@ -126,12 +96,11 @@
               "RelativeToolTip": "services\\MongoDBService.cs",
               "ViewState": "AgIAAAgAAAAAAAAAAAAAwCEAAABjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-09T18:06:40.782Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-09T18:06:40.782Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "authController.cs",
               "DocumentMoniker": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\Controllers\\authController.cs",
               "RelativeDocumentMoniker": "Controllers\\authController.cs",
@@ -139,38 +108,11 @@
               "RelativeToolTip": "Controllers\\authController.cs",
               "ViewState": "AgIAAA8AAAAAAAAAAAAAABoAAABIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-10T11:13:51.125Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-10T11:13:51.125Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": ".gitignore.txt",
-              "DocumentMoniker": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\.gitignore.txt",
-              "RelativeDocumentMoniker": ".gitignore.txt",
-              "ToolTip": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\.gitignore.txt",
-              "RelativeToolTip": ".gitignore.txt",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
-              "WhenOpened": "2026-02-09T17:51:59.663Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAADwAAAAAAAAAAAAQwDQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-09T18:02:46.553Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
               "Title": "WebApplication1.http",
               "DocumentMoniker": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\WebApplication1.http",
               "RelativeDocumentMoniker": "WebApplication1.http",
@@ -178,12 +120,48 @@
               "RelativeToolTip": "WebApplication1.http",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
-              "WhenOpened": "2026-02-11T19:33:10.623Z",
+              "WhenOpened": "2026-02-11T19:33:10.623Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "UserService.cs",
+              "DocumentMoniker": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\services\\UserService.cs",
+              "RelativeDocumentMoniker": "services\\UserService.cs",
+              "ToolTip": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\services\\UserService.cs",
+              "RelativeToolTip": "services\\UserService.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAAAD8AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-10T11:13:38.098Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-11T20:09:27.033Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 4,
+              "Title": "JWTservice.cs",
+              "DocumentMoniker": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\services\\JWTservice.cs",
+              "RelativeDocumentMoniker": "services\\JWTservice.cs",
+              "ToolTip": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\services\\JWTservice.cs",
+              "RelativeToolTip": "services\\JWTservice.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAQwDQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-10T11:03:57.206Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "WebApplication1.csproj",
               "DocumentMoniker": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\WebApplication1.csproj",
               "RelativeDocumentMoniker": "WebApplication1.csproj",
@@ -195,7 +173,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 8,
               "Title": "README.md",
               "DocumentMoniker": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\README.md",
               "RelativeDocumentMoniker": "README.md",
@@ -207,7 +185,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 10,
               "Title": "launchSettings.json",
               "DocumentMoniker": "C:\\Users\\rajpu\\OneDrive\\Desktop\\UserManagementAPI\\Properties\\launchSettings.json",
               "RelativeDocumentMoniker": "Properties\\launchSettings.json",

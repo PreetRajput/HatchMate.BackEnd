@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Http.HttpResults;
 using models.Dtos;
 using models.Entities;
 using MongoDB.Driver;
@@ -17,7 +18,7 @@ namespace WebApplication1.services // Replace with your Service project namespac
         public UserService(JWTservice jwt, IMapper mapper, MongoDBService mongo)
         {
             _jwt = jwt;
-            _users = mongo.GetCollection<UserEntity>("Users"); 
+            _users = mongo.GetCollection<UserEntity>("UserDetails"); 
             _mapper = mapper;
         }
 
@@ -29,7 +30,7 @@ namespace WebApplication1.services // Replace with your Service project namespac
             if (userEntity == null)
             {
                 isNewUser = true;
-
+                Console.WriteLine("new user");
                 userEntity = _mapper.Map<UserEntity>(source: userEmailDto);
 
                 userEntity.Id = Guid.NewGuid();
@@ -42,7 +43,8 @@ namespace WebApplication1.services // Replace with your Service project namespac
                     IsNewUser = isNewUser,
                 };
             }
-                
+            
+            isNewUser = false;
             
             var token = _jwt.GenerateToken(userEntity.Id, userEntity.Email);
 

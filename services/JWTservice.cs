@@ -24,9 +24,7 @@ namespace WebApplication1.services
             };
 
 
-            var keyString = _config["Jwt:Key"];
-            Console.Write($"KEY: '{keyString}'");
-            Console.WriteLine($"CHAR COUNT: {keyString.Length}");
+            Console.Write($"id: '{id}'");
 
 
             var key = new SymmetricSecurityKey(

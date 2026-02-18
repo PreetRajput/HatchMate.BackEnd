@@ -21,7 +21,8 @@ namespace WebApplication1.Controllers
         private readonly IMongoCollection<UserEntity> _users;
         private readonly IMapper _mapper;
         private readonly UserService _userService;
-        public UsersController(MongoDBService mongoService, IMapper mapper, UserService userService)
+        public readonly TaskService _taskService;
+        public UsersController(MongoDBService mongoService, IMapper mapper, UserService userService, TaskService taskService)
         {
             Console.WriteLine("Constructor START");
             try
@@ -29,6 +30,7 @@ namespace WebApplication1.Controllers
                 _users = mongoService.GetCollection<UserEntity>("UserDetails");
                 _mapper = mapper;
                 _userService = userService;
+                _taskService = taskService;
             }
             catch (Exception ex)
             {
@@ -36,6 +38,8 @@ namespace WebApplication1.Controllers
                 Console.WriteLine(ex.StackTrace);
                 throw;
             }
+
+            _taskService = taskService;
         }
 
         [Authorize]
@@ -66,23 +70,75 @@ namespace WebApplication1.Controllers
 
             await _users.InsertOneAsync(entity);
 
+            TaskItemDto taskItemDto = new TaskItemDto();
+            taskItemDto.UserId = userId;
+
+            foreach (var task in dto.Tasks)
+            {
+                taskItemDto.Task = task;
+                await _taskService.AddTask(taskItemDto);
+            }
+
             return NoContent();
         }
 
         [Authorize]
         [HttpPatch]
-        public async Task<IActionResult> PatchUser(/*string id*/ [FromBody] UserTasks dto)
+        public async Task<IActionResult> PatchUser([FromBody] UserTasks dto)
         {
+            Console.WriteLine("this bitch aint empppppptyyyyyyyyy");
             var userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
             if (string.IsNullOrEmpty(userIdValue))
+            {
+                Console.WriteLine("this bitch is emotyyyyyyyyy");
                 return Unauthorized();
+            }
 
             var userId = Guid.Parse(userIdValue);
 
             await _userService.UpdateTasks(userId, dto);
 
+            for(int i =0; i<dto.UserIds.Count; i++)
+            {
+                TaskItemDto dtoTask = new TaskItemDto();
+                dtoTask.UserId = dto.UserIds[i];
+                dtoTask.Task = dto.Tasks[i];
+
+                await _taskService.UpdateTask(dtoTask);
+            }
+
+
             return NoContent();
         }
+
+        [Authorize]
+        [HttpPatch]
+        public async Task<IActionResult> markTaskAsCompleted([FromBody] UserTasks dto)
+        {
+            var userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userIdValue))
+            {
+                Console.WriteLine("this bitch is emotyyyyyyyyy");
+                return Unauthorized();
+            }
+
+            var userId = Guid.Parse(userIdValue);
+
+            for (int i = 0; i < dto.UserIds.Count; i++)
+            {
+                TaskItemDto dtoTask = new TaskItemDto();
+                dtoTask.UserId = dto.UserIds[i];
+                dtoTask.Task = dto.Tasks[i];
+
+                await _taskService.Complete(dtoTask);
+            }
+            return NoContent();
+        }
+
+
+
+
 
         [Authorize]
         [HttpGet("me")]

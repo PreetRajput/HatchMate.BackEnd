@@ -57,6 +57,7 @@ namespace WebApplication1.services // Replace with your Service project namespac
 
         public async Task UpdateTasks(Guid userId, UserTasks dto)
         {
+            Console.WriteLine("entered the uodatedTasks field");
             var filter = Builders<UserEntity>.Filter.Eq(u => u.Id, userId);
 
             var update = Builders<UserEntity>.Update.Set(u => u.Tasks, dto.Tasks);

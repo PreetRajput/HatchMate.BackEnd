@@ -113,7 +113,7 @@ namespace WebApplication1.Controllers
         }
 
         [Authorize]
-        [HttpPatch]
+        [HttpPatch("pet")]
         public async Task<IActionResult> markTaskAsCompleted([FromBody] UserTasks dto)
         {
             var userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;

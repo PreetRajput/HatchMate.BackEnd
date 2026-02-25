@@ -19,18 +19,15 @@ public class authController : ControllerBase
     private readonly IMongoCollection<UserEntity> _users;
     private readonly IMapper _mapper;
     private readonly UserService _userService;
-    public authController(MongoDBService mongoService, IMapper mapper, UserService userService)
+    private readonly GitHubService _gitHubService;
+    public authController(MongoDBService mongoService, IMapper mapper, UserService userService, GitHubService gitHubService)
     {
-        Console.WriteLine("Constructor START");
         try
         {
             _users = mongoService.GetCollection<UserEntity>("UserDetails");
-            Console.WriteLine("Got collection");
             _mapper = mapper;
-            Console.WriteLine("Got mapper");
             _userService = userService;
-            Console.WriteLine("Got userService");
-            Console.WriteLine("Constructor SUCCESS");
+            _gitHubService = gitHubService;
         }
         catch (Exception ex)
         {
@@ -43,15 +40,19 @@ public class authController : ControllerBase
     [HttpPost("github-login")]
     public async Task<IActionResult> GitHubLogin([FromBody] UserEmailDto user)
     {
-        Console.WriteLine("githubLogin controller");
-
         UserAuthResponseDto response = await _userService.UpsertAndAuthenticate(user);
         if (response != null)
             return Ok(response);
 
         return Unauthorized();
     }
-
+    [HttpGet("githubCollect")] 
+    public async Task<UserInfoDto> gettinSomeEmail([FromBody] GitHubCodeDto dto)
+    {
+        GitHubTokenDto token = await _gitHubService.ExchangeCodeForTokenAsync(dto);
+        UserInfoDto response = await _gitHubService.ExchangeTokenForInfo(token);
+        return response;
+    }
   
 
 }

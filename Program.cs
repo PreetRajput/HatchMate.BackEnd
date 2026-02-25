@@ -52,6 +52,7 @@ builder.Services.AddAuthentication("Bearer").AddJwtBearer(options => {
 builder.Services.AddSingleton<JWTservice>();
 builder.Services.AddSingleton<UserService>();
 builder.Services.AddSingleton<TaskService>();
+builder.Services.AddSingleton<GitHubService>();
 builder.Services.AddAuthorization();
 
 var app = builder.Build();

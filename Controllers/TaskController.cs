@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using models.Dtos;
 using models.Entities;
 using MongoDB.Driver;
+using System.Security.Claims;
 using WebApplication1.services;
 
 namespace WebApplication1.Controllers
@@ -19,9 +21,11 @@ namespace WebApplication1.Controllers
         }
         [HttpPost]
         [Authorize]
-        public async Task addTasksToDB([FromBody] List<string> Tasks)
+        public async Task addTasksToDB([FromBody] TaskListDto dto)
         {
-            var abc = _taskService
+            var userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var userId = Guid.Parse(userIdValue);
+            await _taskService.UpdateTask(dto, userId);
 
         }
     }

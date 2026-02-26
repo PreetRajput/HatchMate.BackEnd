@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
 using models.Dtos;
 using models.Entities;
 using MongoDB.Driver;
@@ -55,17 +56,35 @@ namespace WebApplication1.services // Replace with your Service project namespac
             };
         }
 
-        public async Task UpdateTasks(Guid userId, UserTasks dto)
+        public async Task CreateOneEntity(UserAppRelatedInfoDto dto, string email, Guid userId)
         {
-            Console.WriteLine("entered the uodatedTasks field");
-            var filter = Builders<UserEntity>.Filter.Eq(u => u.Id, userId);
 
-            var update = Builders<UserEntity>.Update.Set(u => u.Tasks, dto.Tasks);
+            try
+            {
 
-            var result = await _users.UpdateOneAsync(filter, update);
+                var entity = _mapper.Map<UserEntity>(dto);
+                entity.Id = userId;
+                entity.Email = email;
 
-            if (result.MatchedCount == 0)
-                throw new Exception("User not found");
+                await _users.InsertOneAsync(entity);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex}");
+                return; 
+            }
+        }
+        public async Task<PetNameDto> GetPetName(Guid userId)
+        {
+            var Filter = Builders<UserEntity>.Filter.Eq(u => u.Id, userId);
+            var userInfo = await _users.Find(Filter).FirstOrDefaultAsync();
+            if (userInfo == null)
+            {
+                return null;
+            }
+
+            var pet = _mapper.Map<PetNameDto>(userInfo);
+            return pet;
         }
 
         // --- Helper Function ---

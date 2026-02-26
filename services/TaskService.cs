@@ -29,7 +29,7 @@ namespace WebApplication1.services
                 Console.WriteLine(ex.ToString());
             }
         }
-        public async Task UpdateTask(TaskItemDto dto)
+        public async Task UpdateTask(TaskListDto dto, Guid userId)
         {
             try
             {

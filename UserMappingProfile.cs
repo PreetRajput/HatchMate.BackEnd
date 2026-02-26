@@ -11,6 +11,7 @@ public class UserMappingProfile : Profile
         CreateMap<UserEntity, UserTasks>();
         CreateMap<UserEmailDto, UserEntity>();
         CreateMap<UserEntity, PetNameDto>();
+        CreateMap<TaskListDto, TaskItemDto>();
 
     }
 }

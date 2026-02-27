@@ -56,7 +56,7 @@ namespace WebApplication1.Controllers
 
             await _userService.CreateOneEntity(dto, email, userId);
             
-            return NoContent();
+            return Ok();
         }
 
         [Authorize]
@@ -72,12 +72,9 @@ namespace WebApplication1.Controllers
             var userId = Guid.Parse(userIdValue);
 
             var pet = await _userService.GetPetName(userId);
-            
+
+            return Ok();
            
-            return Ok(pet);
-
-
-
         }
     }
 }

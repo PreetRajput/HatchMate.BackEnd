@@ -16,37 +16,49 @@ namespace WebApplication1.services
             _tasks = mongo.GetCollection<TaskEntity>("TaskDetails");
             _mapper = mapper;
         }
-        public async Task AddTask(TaskItemDto dto)
+        public async Task AddTask(TaskListDto dto, Guid userId)
         {
             try
             {
-                dto.TaskId = Guid.NewGuid();
-                var Task = _mapper.Map<TaskEntity>(dto);
-                await _tasks.InsertOneAsync(Task);
+                foreach (var task in dto.Tasks)
+                {
+                    TaskEntity newTask = new TaskEntity();
+                    newTask.UserId = userId;
+                    Guid newTaskId = Guid.NewGuid();
+                    newTask.TaskId = newTaskId;
+                    newTask.Task = task;
+                    await _tasks.InsertOneAsync(newTask);
+                }
+
             }
             catch (Exception ex)
             {
                 Console.WriteLine(ex.ToString());
             }
         }
-        public async Task UpdateTask(TaskListDto dto, Guid userId)
+        public async Task UpdateTask(TasksIdDto dto, Guid userId)
         {
             try
             {
+                foreach(var item in dto.TaskIds)
+                {
 
-                Console.WriteLine("entered the uodatedTasks field");
-                var filter = Builders<TaskEntity>.Filter.And(
-                        Builders<TaskEntity>.Filter.Eq(t => t.UserId, dto.UserId),
-                        Builders<TaskEntity>.Filter.Eq(t => t.TaskId, dto.TaskId)
-                    );
-
-
-                var update = Builders<TaskEntity>.Update.Set(u => u.Task, dto.Task);
-
-                var result = await _tasks.UpdateOneAsync(filter, update);
-
-                if (result.MatchedCount == 0)
+                    var filter = Builders<TaskEntity>.Filter.And(
+                            Builders<TaskEntity>.Filter.Eq(t => t.UserId, userId),
+                            Builders<TaskEntity>.Filter.Eq(t => t.TaskId, item)
+                        );
+                
+                    Console.WriteLine("entered the uodatedTasks field");
+                
+                    var update = Builders<TaskEntity>.Update.Set(u => u.IsCompleted, true);
+                
+                    var result = await _tasks.UpdateOneAsync(filter, update);
+                
+                    if (result.MatchedCount == 0)
                     throw new Exception("User not found");
+               
+                
+                }
             }
             catch (Exception ex)
             {
@@ -54,31 +66,34 @@ namespace WebApplication1.services
             }
 
         }
+        public async Task DeleteTask(Guid userId, Guid id)
+        {
+            var filter = Builders<TaskEntity>.Filter.And(
+                Builders<TaskEntity>.Filter.Eq(t => t.UserId, userId),
+                Builders<TaskEntity>.Filter.Eq(u => u.TaskId, id)
+                );
+            await _tasks.DeleteOneAsync(filter);
+        }
 
-        public async Task Complete(TaskItemDto dto)
+        public async Task<List<TaskItemDto>> RetrieveTasks(Guid userId)
         {
             try
             {
-
-                Console.WriteLine("entered the uodatedTasks field");
-                var filter = Builders<TaskEntity>.Filter.And(
-                        Builders<TaskEntity>.Filter.Eq(t => t.UserId, dto.UserId),
-                        Builders<TaskEntity>.Filter.Eq(t => t.TaskId, dto.TaskId)
-                    );
-
-
-                var update = Builders<TaskEntity>.Update.Set(u => u.IsCompleted, true);
-
-                var result = await _tasks.UpdateOneAsync(filter, update);
-
-                if (result.MatchedCount == 0)
-                    throw new Exception("User not found");
+                var filter = Builders<TaskEntity>.Filter.Eq(t => t.UserId, userId);
+                var response = await _tasks.Find(filter).ToListAsync();
+                List<TaskItemDto> taskItem = new List<TaskItemDto>();
+                foreach (var entity in response)
+                {
+                   taskItem.Add(_mapper.Map<TaskItemDto>(entity));
+                }
+                return taskItem; 
             }
             catch (Exception ex)
             {
+                Console.WriteLine($"Could not find {userId}");
                 Console.WriteLine(ex.ToString());
+                return new List<TaskItemDto>(); 
             }
-
         }
     }
 }

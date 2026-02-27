@@ -66,7 +66,7 @@ namespace WebApplication1.services // Replace with your Service project namespac
                 entity.Id = userId;
                 entity.Email = email;
 
-                await _users.InsertOneAsync(entity);
+                 await _users.InsertOneAsync(entity);
             }
             catch (Exception ex)
             {

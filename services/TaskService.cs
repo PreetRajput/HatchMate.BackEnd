@@ -25,14 +25,17 @@ namespace WebApplication1.services
                     TaskEntity newTask = new TaskEntity();
                     newTask.UserId = userId;
                     Guid newTaskId = Guid.NewGuid();
-                    newTask.TaskId = newTaskId;
+                    newTask.Id = newTaskId;
                     newTask.Task = task;
                     await _tasks.InsertOneAsync(newTask);
+                    Console.WriteLine("ummm okayyyy");
                 }
 
+                    Console.WriteLine("hellloooooo");
             }
             catch (Exception ex)
             {
+                Console.WriteLine("addTask error");
                 Console.WriteLine(ex.ToString());
             }
         }
@@ -45,7 +48,7 @@ namespace WebApplication1.services
 
                     var filter = Builders<TaskEntity>.Filter.And(
                             Builders<TaskEntity>.Filter.Eq(t => t.UserId, userId),
-                            Builders<TaskEntity>.Filter.Eq(t => t.TaskId, item)
+                            Builders<TaskEntity>.Filter.Eq(t => t.Id, item)
                         );
                 
                     Console.WriteLine("entered the uodatedTasks field");
@@ -70,7 +73,7 @@ namespace WebApplication1.services
         {
             var filter = Builders<TaskEntity>.Filter.And(
                 Builders<TaskEntity>.Filter.Eq(t => t.UserId, userId),
-                Builders<TaskEntity>.Filter.Eq(u => u.TaskId, id)
+                Builders<TaskEntity>.Filter.Eq(u => u.Id, id)
                 );
             await _tasks.DeleteOneAsync(filter);
         }
@@ -84,6 +87,7 @@ namespace WebApplication1.services
                 List<TaskItemDto> taskItem = new List<TaskItemDto>();
                 foreach (var entity in response)
                 {
+                    Console.WriteLine("huh");
                    taskItem.Add(_mapper.Map<TaskItemDto>(entity));
                 }
                 return taskItem; 

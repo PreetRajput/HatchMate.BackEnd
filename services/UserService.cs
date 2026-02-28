@@ -44,7 +44,9 @@ namespace WebApplication1.services // Replace with your Service project namespac
                     IsNewUser = isNewUser,
                 };
             }
-            
+
+            Console.WriteLine("not a new user");
+
             isNewUser = false;
             
             var token = _jwt.GenerateToken(userEntity.Id, userEntity.Email);

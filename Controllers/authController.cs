@@ -46,9 +46,10 @@ public class authController : ControllerBase
 
         return Unauthorized();
     }
-    [HttpGet("githubCollect")] 
+    [HttpPost("githubCollect")] 
     public async Task<UserInfoDto> gettinSomeEmail([FromBody] GitHubCodeDto dto)
     {
+        Console.WriteLine("asdjhbasjbdhsad");
         GitHubTokenDto token = await _gitHubService.ExchangeCodeForTokenAsync(dto);
         UserInfoDto response = await _gitHubService.ExchangeTokenForInfo(token);
         return response;

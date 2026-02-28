@@ -23,11 +23,25 @@ namespace WebApplication1.Controllers
         [Authorize]
         public async Task<IActionResult> AddTasksToDB([FromBody] TaskListDto dto)
         {
-            var userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            var userId = Guid.Parse(userIdValue);
+            try
+            {
+                foreach(var item in dto.Tasks)
+                {
+                    Console.WriteLine("task is:", item);
+                }
+                Console.WriteLine("Entered the addTaskDB api");
+                var userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                var userId = Guid.Parse(userIdValue);
 
-            await _taskService.AddTask(dto, userId);
-            return Ok();
+                await _taskService.AddTask(dto, userId);
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.ToString());
+                return NoContent();
+            }
+
         }
         [HttpGet]
         [Authorize]

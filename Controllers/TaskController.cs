@@ -21,32 +21,21 @@ namespace WebApplication1.Controllers
         }
         [HttpPost]
         [Authorize]
-        public async Task<IActionResult> AddTasksToDB([FromBody] TaskListDto dto)
+        public async Task<List<TaskItemDto>> AddTasksToDB([FromBody] TaskListDto dto)
         {
-            try
+            var userIdVal = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (Guid.TryParse(userIdVal, out var userId))
             {
-                foreach(var item in dto.Tasks)
-                {
-                    Console.WriteLine("task is:", item);
-                }
-                Console.WriteLine("Entered the addTaskDB api");
-                var userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-                var userId = Guid.Parse(userIdValue);
-
-                await _taskService.AddTask(dto, userId);
-                return Ok();
+                return await _taskService.AddTask(dto, userId);
             }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.ToString());
-                return NoContent();
-            }
-
+            return null;
         }
         [HttpGet]
         [Authorize]
         public async Task<List<TaskItemDto>> GetTasksFromDB()
         {
+            Console.WriteLine("entered");
+
             var userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             var userId = Guid.Parse(userIdValue);
 
@@ -55,20 +44,39 @@ namespace WebApplication1.Controllers
         }
         [HttpDelete("{id}")]
         [Authorize]
-        public async Task DeleteTaskFromDB(Guid id)
+        public async Task<IActionResult> DeleteTaskFromDB(Guid id)
         {
             var userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (userIdValue == null)
+                return Unauthorized();
+
             var userId = Guid.Parse(userIdValue);
 
-            await _taskService.DeleteTask(userId, id);
+            var deleted = await _taskService.DeleteTask(userId, id);
+
+            if (deleted.DeletedCount==0)
+                return NotFound();
+
+            return NoContent();
         }
         [HttpPatch]
         [Authorize]
         public async Task markTaskAsCompleted([FromBody] TasksIdDto dto)
         {
-            var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var userId = Guid.Parse(userIdValue);
-            await _taskService.UpdateTask(dto, userId);
+            try
+            {
+                    Console.WriteLine("yayyy");
+                var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                var userId = Guid.Parse(userIdValue);
+                await _taskService.UpdateTask(dto, userId);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"{ex.Message}");
+
+            }
+
         }
      }
 }

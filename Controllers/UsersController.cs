@@ -61,19 +61,22 @@ namespace WebApplication1.Controllers
 
         [Authorize]
         [HttpGet("pet")]
-        public async Task<IActionResult> GetPet()
+        public async Task<PetNameDto?> GetPet()
         {
+            Console.Write("getpet run");
             var userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if(string.IsNullOrEmpty(userIdValue))
             {
-                return Unauthorized();
+                Console.WriteLine("no token valid");
+                return null;
             }
 
             var userId = Guid.Parse(userIdValue);
 
             var pet = await _userService.GetPetName(userId);
 
-            return Ok();
+                Console.WriteLine("uyuguyg", pet);
+            return pet;
            
         }
     }

@@ -16,10 +16,11 @@ namespace WebApplication1.services
             _tasks = mongo.GetCollection<TaskEntity>("TaskDetails");
             _mapper = mapper;
         }
-        public async Task AddTask(TaskListDto dto, Guid userId)
+        public async Task<List<TaskItemDto>> AddTask(TaskListDto dto, Guid userId)
         {
             try
             {
+                List<TaskItemDto> Tasks = new();
                 foreach (var task in dto.Tasks)
                 {
                     TaskEntity newTask = new TaskEntity();
@@ -28,23 +29,28 @@ namespace WebApplication1.services
                     newTask.Id = newTaskId;
                     newTask.Task = task;
                     await _tasks.InsertOneAsync(newTask);
+                    TaskItemDto taskItem = _mapper.Map<TaskItemDto>(newTask);
+                    Tasks.Add(taskItem);
                     Console.WriteLine("ummm okayyyy");
                 }
+                return Tasks;
 
-                    Console.WriteLine("hellloooooo");
             }
             catch (Exception ex)
             {
                 Console.WriteLine("addTask error");
                 Console.WriteLine(ex.ToString());
+                return null;
             }
         }
         public async Task UpdateTask(TasksIdDto dto, Guid userId)
         {
             try
             {
+                    Console.WriteLine("im NOT in the loop yayyy");
                 foreach(var item in dto.TaskIds)
                 {
+                    Console.WriteLine("im in the loop yayyy");
 
                     var filter = Builders<TaskEntity>.Filter.And(
                             Builders<TaskEntity>.Filter.Eq(t => t.UserId, userId),
@@ -69,19 +75,21 @@ namespace WebApplication1.services
             }
 
         }
-        public async Task DeleteTask(Guid userId, Guid id)
+        public async Task<DeleteResult> DeleteTask(Guid userId, Guid id)
         {
             var filter = Builders<TaskEntity>.Filter.And(
                 Builders<TaskEntity>.Filter.Eq(t => t.UserId, userId),
                 Builders<TaskEntity>.Filter.Eq(u => u.Id, id)
                 );
-            await _tasks.DeleteOneAsync(filter);
+           return await _tasks.DeleteOneAsync(filter);
         }
 
         public async Task<List<TaskItemDto>> RetrieveTasks(Guid userId)
         {
             try
             {
+                Console.WriteLine("preeet");
+
                 var filter = Builders<TaskEntity>.Filter.Eq(t => t.UserId, userId);
                 var response = await _tasks.Find(filter).ToListAsync();
                 List<TaskItemDto> taskItem = new List<TaskItemDto>();

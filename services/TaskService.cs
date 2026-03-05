@@ -11,6 +11,7 @@ namespace WebApplication1.services
     {
         private readonly IMongoCollection<TaskEntity> _tasks;
         private readonly IMapper _mapper;
+        
         public TaskService(MongoDBService mongo, IMapper mapper)
         {
             _tasks = mongo.GetCollection<TaskEntity>("TaskDetails");
@@ -43,10 +44,11 @@ namespace WebApplication1.services
                 return null;
             }
         }
-        public async Task UpdateTask(TasksIdDto dto, Guid userId)
+        public async Task UpdateTask(TasksIdDto dto, Guid userId, bool TrueIfCompleted)
         {
             try
             {
+                UpdateDefinition<TaskEntity> update;
                     Console.WriteLine("im NOT in the loop yayyy");
                 foreach(var item in dto.TaskIds)
                 {
@@ -58,9 +60,15 @@ namespace WebApplication1.services
                         );
                 
                     Console.WriteLine("entered the uodatedTasks field");
-                
-                    var update = Builders<TaskEntity>.Update.Set(u => u.IsCompleted, true);
-                
+                    if(TrueIfCompleted)
+                    {
+                         update = Builders<TaskEntity>.Update.Set(u => u.IsCompleted, true);
+                    }
+                    else
+                    {
+                         update = Builders<TaskEntity>.Update.Set(u => u.IsCompleted, false);
+                    }
+                    
                     var result = await _tasks.UpdateOneAsync(filter, update);
                 
                     if (result.MatchedCount == 0)

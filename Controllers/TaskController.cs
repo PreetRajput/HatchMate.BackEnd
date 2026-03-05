@@ -19,6 +19,7 @@ namespace WebApplication1.Controllers
             _taskService = TaskService;
             _tasks = mongodbService.GetCollection<TaskEntity>("TaskDetails");
         }
+
         [HttpPost]
         [Authorize]
         public async Task<List<TaskItemDto>> AddTasksToDB([FromBody] TaskListDto dto)
@@ -60,20 +61,20 @@ namespace WebApplication1.Controllers
 
             return NoContent();
         }
-        [HttpPatch]
+        [HttpPatch("{TrueIfCompleted}")]
         [Authorize]
-        public async Task markTaskAsCompleted([FromBody] TasksIdDto dto)
+        public async Task markTaskAsCompleted([FromBody] TasksIdDto dto, bool TrueIfCompleted)
         {
             try
             {
                     Console.WriteLine("yayyy");
                 var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 var userId = Guid.Parse(userIdValue);
-                await _taskService.UpdateTask(dto, userId);
+                await _taskService.UpdateTask(dto, userId, TrueIfCompleted);
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"{ex.Message}");
+                Console.WriteLine($"errrorrrrr is sssss {ex.Message}");
 
             }
 

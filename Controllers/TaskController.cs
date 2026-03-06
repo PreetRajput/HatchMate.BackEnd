@@ -13,11 +13,9 @@ namespace WebApplication1.Controllers
     public class TaskController : ControllerBase
     {
         public readonly TaskService _taskService;
-        public readonly IMongoCollection<TaskEntity> _tasks;
-        public TaskController(TaskService TaskService, MongoDBService mongodbService)
+        public TaskController(TaskService TaskService)
         {
             _taskService = TaskService;
-            _tasks = mongodbService.GetCollection<TaskEntity>("TaskDetails");
         }
 
         [HttpPost]

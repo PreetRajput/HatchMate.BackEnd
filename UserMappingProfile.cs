@@ -13,6 +13,8 @@ public class UserMappingProfile : Profile
         CreateMap<UserEntity, PetNameDto>();
         CreateMap<TaskItemDto, TaskEntity>();
         CreateMap<TaskEntity, TaskItemDto>();
+        CreateMap<PetEntity, PetNameDto>();
+        CreateMap<PetInfoDto, PetEntity>();
         CreateMap<TaskEntity, TaskItemDto>();
 
     }
